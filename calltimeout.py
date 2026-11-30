@@ -23,3 +23,26 @@ def parseDuration(dur):
         raise ValueError("Positive duration required")
 
     return sec
+
+def countdown(sec):
+    endTime = time.monotonic() + sec
+
+    print("Timer started")
+    while True:
+        remaining = int(endTime - time.monotonic())
+
+        if remaining <= 0:
+            break
+
+        mins,secLeft = divmod(remaining, 60)
+        hrs, mins = divmod(mins, 60)
+
+        if hrs > 0:
+            display = f"{hrs:02d}:{mins:02d}:{secLeft:02d}"
+        else:
+            display = f"{mins:02d}:{secLeft:02d}"
+
+        print(f"\rTime remaining: {display}", end=" ", flush=True)
+        time.sleep(1)
+
+    print("\nTime's up!")
