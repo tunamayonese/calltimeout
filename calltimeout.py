@@ -59,3 +59,23 @@ def discordisRunning():
     )
 
     return result.stdout.strip() == "true"
+
+def quitDiscord():
+
+    print("Closing Discord...")
+
+    result = subprocess.run(
+        [
+            "osascript",
+            "-e",
+            'tell application "Discord" to quit'
+        ],
+        capture_output = True,
+        text = True
+    )
+
+    if result.returncode == 0:
+        print("Discord Closed")
+    else:
+        print("Failed to close Discord")
+        print(result.stderr)
