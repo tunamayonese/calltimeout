@@ -46,3 +46,16 @@ def countdown(sec):
         time.sleep(1)
 
     print("\nTime's up!")
+
+def discordisRunning():
+    result = subprocess.run(
+        [
+            "osascript",
+            "-e",
+            'application "Discord" is running'
+        ],
+        capture_output = True,
+        text = True
+    )
+
+    return result.stdout.strip() == "true"
