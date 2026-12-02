@@ -8,8 +8,9 @@ my girlfriend and I sleep call almost every night and I would wake up with a dea
 This little program will hopefully reduce battery drain and eliminate the need to charge my laptop in the morning. Do note: this is just a small project I made to make my life more convenient
 
 
-**v0.1**
+**v0.1 (complete)**
 - Implemented duration parsing
 - Added a countdown timer
 - Added Discord running-state detection
 - Added functionality to close Discord automatically
+- Added main function and program entry point
