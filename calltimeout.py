@@ -27,7 +27,6 @@ def parseDuration(dur):
 def countdown(sec):
     endTime = time.monotonic() + sec
 
-    print("Timer started")
     while True:
         remaining = int(endTime - time.monotonic())
 
@@ -45,7 +44,7 @@ def countdown(sec):
         print(f"\rTime remaining: {display}", end=" ", flush=True)
         time.sleep(1)
 
-    print("\nTime's up!")
+    print("\nTime out")
 
 def discordisRunning():
     result = subprocess.run(
@@ -79,3 +78,37 @@ def quitDiscord():
     else:
         print("Failed to close Discord")
         print(result.stderr)
+
+def main():
+    parser = argparse.ArgumentParser(
+        description="Automatically quit discord after a timer"
+        )
+    parser.add_argument(
+        "duration",
+        help="Timer duration such as 10s, 5m, or 2h"
+    )
+    args = parser.parse_args()
+    try:
+        totalSec = parseDuration(args.duration)
+
+    except ValueError as e:
+        print(f"Error: {e}")
+        sys.exit(1)
+
+    if discordisRunning():
+        print("discord is running")
+    else:
+        print("discord is not running")
+
+    print(f"Timer set for {args.duration}")
+
+    try:
+        countdown(totalSec)
+    except KeyboardInterrupt:
+        print("\nTimer interrupted")
+        sys.exit(0)
+
+    quitDiscord()
+
+if __name__ == "__main__":
+    main()
