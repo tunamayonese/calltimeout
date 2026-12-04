@@ -1,8 +1,15 @@
+import json
+import os
+from pathlib import Path
 import argparse
 import re
 import subprocess
 import sys
 import time
+
+stateDir = Path.home() / ".calltimeout"
+stateFile = stateDir / "state.json"
+cancelFile = stateDir / "cancel"
 
 def parseDuration(dur):
     match = re.fullmatch(r"(\d+)([smh])", dur.lower())
@@ -108,6 +115,19 @@ def putMacToSleep():
         ["pmset", "sleepnow"],
         check=False
     )
+
+
+def readState():
+    if not stateFile.exists():
+        return None
+    try:
+        with stateFile.open("r") as f:
+            return json.load(f)
+    except(json.JSONDecodeError, OSError):
+        return None
+
+
+
 
 def main():
     parser = argparse.ArgumentParser(
