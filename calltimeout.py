@@ -131,7 +131,11 @@ def readState():
     except(json.JSONDecodeError, OSError):
         return None
 
-
+def clearState():
+    if stateFile.exists():
+        stateFile.unlink()
+    if cancelFile.exists():
+        cancelFile.unlink()
 
 
 def main():
