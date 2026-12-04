@@ -117,6 +117,11 @@ def main():
         "duration",
         help="Timer duration such as 10s, 5m, or 2h"
     )
+    parser.add_argument(
+        "--sleep",
+        action="store_true",
+        help="Put Mac to sleep after timer ends"
+    )
     args = parser.parse_args()
     try:
         totalSec = parseDuration(args.duration)
@@ -139,6 +144,8 @@ def main():
         sys.exit(0)
 
     quitDiscord()
+    if args.sleep:
+        putMacToSleep()
 
 if __name__ == "__main__":
     main()
