@@ -101,6 +101,14 @@ def sendNotif(title, message):
         check=False
     )
 
+def putMacToSleep():
+    print("Putting Mac to sleep...")
+
+    subprocess.run(
+        ["pmset", "sleepnow"],
+        check=False
+    )
+
 def main():
     parser = argparse.ArgumentParser(
         description="Automatically quit discord after a timer"
