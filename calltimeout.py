@@ -136,6 +136,7 @@ def clearState():
         stateFile.unlink()
     if cancelFile.exists():
         cancelFile.unlink()
+        
 
 
 def main():
