@@ -117,6 +117,11 @@ def putMacToSleep():
     )
 
 
+def saveState(state):
+    stateDir.mkdir(parents=True, exist_ok=True)
+    with stateFile.open("w") as f:
+        json.dump(state, f)
+
 def readState():
     if not stateFile.exists():
         return None
