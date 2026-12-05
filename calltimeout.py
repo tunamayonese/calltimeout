@@ -31,27 +31,19 @@ def parseDuration(dur):
 
     return sec
 
-def countdown(sec):
-    endTime = time.monotonic() + sec
-
-    warnings = [warning for warning in (15 * 60, 5 * 60) if sec > warning]
-    sentWarnings = set()
-
+def countdown(endTime):
     sendNotif("CallTimeOut", "timer started")
 
     while True:
-        remaining = int(endTime - time.monotonic())
+        if cancelFile.exists():
+            print("\nTimer cancelled")
+            sendNotif("CallTimeOut", "Timer cancelled")
+            return False
+
+        remaining = int(endTime - time.time())
 
         if remaining <= 0:
             break
-
-        for warning in warnings:
-            if remaining <= warning and warning not in sentWarnings:
-                if warning == 15 * 60:
-                    sendNotif("CallTimeOut", "15 minutes remaining")
-                elif warning == 5 * 60:
-                    sendNotif("CallTimeOut", "5 minutes remaining")
-                sentWarnings.add(warning)
 
         mins,secLeft = divmod(remaining, 60)
         hrs, mins = divmod(mins, 60)
@@ -66,6 +58,30 @@ def countdown(sec):
 
     print("\nTime out")
     sendNotif("CallTimeOut", "Time out")
+    return True
+
+def runWorker():
+    state = readState()
+
+    if state is None:
+        print("No state found")
+        return
+    endtime = state["endtime"]
+    shouldSleep = state["sleep"]
+
+    try:
+        timerFinished = countdown(endtime)
+
+        if not timerFinished:
+            return
+        quitDiscord()
+        
+        if shouldSleep:
+            putMacToSleep()
+    
+    finally:
+        clearState()
+
 
 def discordisRunning():
     result = subprocess.run(
@@ -136,7 +152,7 @@ def clearState():
         stateFile.unlink()
     if cancelFile.exists():
         cancelFile.unlink()
-        
+
 
 
 def main():
