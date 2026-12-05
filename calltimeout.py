@@ -119,6 +119,29 @@ def startTimer(duration, shouldSleep):
     if shouldSleep:
         print("Mac will be put to sleep after the timer ends")
 
+def showStatus():
+    state = readState()
+
+    if state is None:
+        print("no timer is running")
+        return
+
+    remaining = int(state["endtime"] - time.time())
+
+    if remaining <= 0:
+        print("Timer has ended")
+        return
+
+    mins, secLeft = divmod(remaining, 60)
+    hrs, mins = divmod(mins, 60)
+
+    if hrs > 0:
+        display = f"{hrs:02d}:{mins:02d}:{secLeft:02d}"
+    else:
+        display = f"{mins:02d}:{secLeft:02d}"
+
+    print(f"Time remaining: {display}")
+    print(f"Sleep Mac: {'Yes' if state['sleep'] else 'No'}")
 
 
 def discordisRunning():
