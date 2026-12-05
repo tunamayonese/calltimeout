@@ -82,6 +82,44 @@ def runWorker():
     finally:
         clearState()
 
+def startTimer(duration, shouldSleep):
+    seconds = parseDuration(duration)
+
+    if readState() is not None:
+        print("Timer is already running")
+        return
+
+    stateDir.mkdir(parents=True, exist_ok=True)
+
+    state = {
+        "duration": duration,
+        "endtime": time.time() + seconds,
+        "sleep": shouldSleep
+    }
+
+    saveState(state)
+
+    workerCommand = [
+        sys.executable,
+        str(Path(__file__).resolve()),
+        "--worker"
+    ]
+
+    with open(os.devnull, "w") as nullFile:
+        subprocess.Popen(
+            workerCommand,
+            stdin = subprocess.DEVNULL,
+            stdout = nullFile,
+            stderr = nullFile,
+            start_new_session=True
+        )
+
+    print(f"Timer started for {duration}")
+
+    if shouldSleep:
+        print("Mac will be put to sleep after the timer ends")
+
+
 
 def discordisRunning():
     result = subprocess.run(
