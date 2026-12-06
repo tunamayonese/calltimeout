@@ -229,6 +229,19 @@ def main():
         description="Automatically quit discord after a timer"
         )
     parser.add_argument(
+        "--worker",
+        action="store_true",
+        help=argparse.SUPPRESS
+    )
+    subparsers = parser.add_subparsers(dest="command")
+
+    startparser = subparsers.add_parser(
+        "start",
+        help="Start the timer"
+    )
+
+
+    startparser.add_argument(
         "duration",
         help="Timer duration such as 10s, 5m, or 2h"
     )
@@ -237,30 +250,33 @@ def main():
         action="store_true",
         help="Put Mac to sleep after timer ends"
     )
+
+    subparsers.add_parser(
+        "status",
+        help="Check the timer status"
+    )
+    subparsers.add_parser(
+        "cancel",
+        help="Cancel the timer"
+    )
+
     args = parser.parse_args()
-    try:
-        totalSec = parseDuration(args.duration)
 
-    except ValueError as e:
-        print(f"Error: {e}")
-        sys.exit(1)
-
-    if discordisRunning():
-        print("discord is running")
+    if args.worker:
+        runWorker()
+        return
+    if args.command == "start":
+        try:
+            startTimer(args.duration, args.sleep)
+        except ValueError as e:
+            print(f"Error: {e}")
+            sys.exit(1)
+    elif args.command == "status":
+        showStatus()
+    elif args.command == "cancel":
+        cancelTimer()
     else:
-        print("discord is not running")
-
-    print(f"Timer set for {args.duration}")
-
-    try:
-        countdown(totalSec)
-    except KeyboardInterrupt:
-        print("\nTimer interrupted")
-        sys.exit(0)
-
-    quitDiscord()
-    if args.sleep:
-        putMacToSleep()
+        parser.print_help()
 
 if __name__ == "__main__":
     main()
