@@ -143,6 +143,14 @@ def showStatus():
     print(f"Time remaining: {display}")
     print(f"Sleep Mac: {'Yes' if state['sleep'] else 'No'}")
 
+def cancelTimer():
+    state = readState()
+    if state is None:
+        print("No timer is running")
+        return
+    stateDir.mkdir(parents=True, exist_ok=True)
+    cancelFile.touch()
+    print("cancellation req")
 
 def discordisRunning():
     result = subprocess.run(
