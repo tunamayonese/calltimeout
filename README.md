@@ -7,6 +7,9 @@ my girlfriend and I sleep call almost every night and I would wake up with a dea
 
 This little program will hopefully reduce battery drain and eliminate the need to charge my laptop in the morning. Do note: this is just a small project I made to make my life more convenient and to learn python again. Feel free to mess around :D
 
+**v0.4**
+- updated existing functionalities
+
 **v0.3 (complete)**
 - Added automatic sleep functionality
 
