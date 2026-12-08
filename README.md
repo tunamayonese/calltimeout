@@ -7,16 +7,16 @@ my girlfriend and I sleep call almost every night and I would wake up with a dea
 
 This little program will hopefully reduce battery drain and eliminate the need to charge my laptop in the morning. Do note: this is just a small project I made to make my life more convenient and to learn python again. Feel free to mess around :D
 
-**Commands**
+**Commands**  
 ```python calltimeout.py start 10m --sleep```  
-run timer for 10 minutes; auto sleep afterwards
+run timer for 10 minutes; auto sleep afterwards  
 ```python calltimeout.py start 10m```  
-run timer for 10 minutes w/o auto sleep 
+run timer for 10 minutes w/o auto sleep  
 ```python calltimeout.py status```  
-check timer progress
+check timer progress  
 ```command+C```  
-cancel timer
-
+cancel timer  
+  
 **v0.4**
 - updated existing functionalities
 
