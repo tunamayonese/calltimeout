@@ -16,6 +16,8 @@ run timer for 10 minutes w/o auto sleep
 check timer progress  
 ```command+C```  
 cancel timer  
+
+time options: [nums]s,[nums]m, [nums]h ; seconds, minutes, hours  
   
 **v0.4**
 - updated existing functionalities
