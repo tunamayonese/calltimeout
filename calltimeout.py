@@ -34,6 +34,9 @@ def parseDuration(dur):
 def countdown(endTime):
     sendNotif("CallTimeOut", "timer started")
 
+    warnings = [warning for warning in (15*60, 5*60, 1*60) if endTime - time.time() > warning]
+    sentWarnings = set()
+
     while True:
         if cancelFile.exists():
             print("\nTimer cancelled")
@@ -44,6 +47,16 @@ def countdown(endTime):
 
         if remaining <= 0:
             break
+
+        for warning in warnings:
+            if remaining <= warning and warning not in sentWarnings:
+                if warning == 15 * 60:
+                    sendNotif("CallTimeOut", "15 minutes remaining")
+                elif warning == 5 * 60:
+                    sendNotif("CallTimeOut", "5 minutes remaining")
+                elif warning == 1 * 60:
+                    sendNotif("CallTimeOut", "1 minute remaining")
+                sentWarnings.add(warning)
 
         mins,secLeft = divmod(remaining, 60)
         hrs, mins = divmod(mins, 60)
