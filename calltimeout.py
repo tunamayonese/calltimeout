@@ -229,6 +229,15 @@ def readState():
     except(json.JSONDecodeError, OSError):
         return None
 
+def isWorkerRunning(pid):
+    try:
+        os.kill(pid, 0)
+        return True
+    except ProcessLookupError:
+        return False
+    except PermissionError:
+        return True
+
 def clearState():
     if stateFile.exists():
         stateFile.unlink()
