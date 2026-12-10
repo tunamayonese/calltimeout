@@ -258,7 +258,7 @@ def main():
         "duration",
         help="Timer duration such as 10s, 5m, or 2h"
     )
-    parser.add_argument(
+    startparser.add_argument(
         "--sleep",
         action="store_true",
         help="Put Mac to sleep after timer ends"
