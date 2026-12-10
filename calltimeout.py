@@ -98,9 +98,16 @@ def runWorker():
 def startTimer(duration, shouldSleep):
     seconds = parseDuration(duration)
 
-    if readState() is not None:
-        print("Timer is already running")
-        return
+    existingState = readState()
+    if existingState is not None:
+        pid = existingState.get("pid")
+        if pid is not None and isWorkerRunning(pid):
+            print("Timer is already running")
+            return
+
+        print("Stale state found, clearing")
+        clearState()
+
 
     stateDir.mkdir(parents=True, exist_ok=True)
 
@@ -117,15 +124,23 @@ def startTimer(duration, shouldSleep):
         str(Path(__file__).resolve()),
         "--worker"
     ]
+    try:
+        with open(os.devnull, "w") as nullFile:
+            worker = subprocess.Popen(
+                workerCommand,
+                stdin = subprocess.DEVNULL,
+                stdout = nullFile,
+                stderr = nullFile,
+                start_new_session=True
+            )
 
-    with open(os.devnull, "w") as nullFile:
-        subprocess.Popen(
-            workerCommand,
-            stdin = subprocess.DEVNULL,
-            stdout = nullFile,
-            stderr = nullFile,
-            start_new_session=True
-        )
+        state["pid"] = worker.pid
+        saveState(state)
+
+    except OSError as e:
+        clearState()
+        print(f"Failed to start worker: {e}")
+        return
 
     print(f"Timer started for {duration}")
 
