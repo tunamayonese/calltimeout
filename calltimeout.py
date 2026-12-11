@@ -162,6 +162,15 @@ def showStatus():
         print("no timer is running")
         return
 
+    pid = state.get("pid")
+
+    if pid is not None and not isWorkerRunning(pid):
+        print("worker is no longer running")
+        print("Stale state detected, clearing")
+        clearState()
+        return
+
+
     remaining = int(state["endtime"] - time.time())
 
     if remaining <= 0:
