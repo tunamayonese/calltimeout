@@ -87,6 +87,10 @@ def runWorker():
 
         if not timerFinished:
             return
+
+        if cancelFile.exists():
+            print("Timer was cancelled")
+            return
         quitDiscord()
         
         if shouldSleep:
@@ -108,6 +112,9 @@ def startTimer(duration, shouldSleep):
         print("Stale state found, clearing")
         clearState()
 
+    if cancelFile.exists():
+            cancelFile.unlink()
+
 
     stateDir.mkdir(parents=True, exist_ok=True)
 
@@ -124,6 +131,7 @@ def startTimer(duration, shouldSleep):
         str(Path(__file__).resolve()),
         "--worker"
     ]
+
     try:
         with open(os.devnull, "w") as nullFile:
             worker = subprocess.Popen(
@@ -256,8 +264,6 @@ def isWorkerRunning(pid):
 def clearState():
     if stateFile.exists():
         stateFile.unlink()
-    if cancelFile.exists():
-        cancelFile.unlink()
 
 
 
