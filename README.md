@@ -21,6 +21,7 @@ time options: [nums]s,[nums]m, [nums]h ; seconds, minutes, hours
   
 **v0.4**
 - updated existing functionalities
+- improved architecture and error handling
 
 **v0.3 (complete)**
 - Added automatic sleep functionality
